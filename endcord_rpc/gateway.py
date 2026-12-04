@@ -246,23 +246,23 @@ class Gateway():
     def set_my_user_data(self, data):
         """Set my user data from user object"""
         tag = None
-        if data.get("primary_guild") and "tag" in data["primary_guild"]:   # spacebar_fix - get
+        if data["primary_guild"] and "tag" in data["primary_guild"]:
             tag = data["primary_guild"]["tag"]
         if data.get("bot"):
             extra_data = None
         else:
             extra_data = {
                 "avatar": data["avatar"],
-                "avatar_decoration_data": data.get("avatar_decoration_data"),   # spacebar_fix - get
+                "avatar_decoration_data": data["avatar_decoration_data"],
                 "discriminator": data["discriminator"],
-                "flags": data.get("flags"),   # spacebar_fix - get
+                "flags": data["flags"],
                 "premium_type": data["premium_type"],
             }
         self.my_user_data = {
             "id": data["id"],
             "guild_id": None,
             "username": data["username"],
-            "global_name": data.get("global_name"),   # spacebar_fix - get
+            "global_name": data.get("global_name"),
             "nick": None,
             "bio": data.get("bio"),
             "pronouns":  data.get("pronouns"),
@@ -596,9 +596,6 @@ class Gateway():
 
     def update_presence(self, status, custom_status=None, custom_status_emoji=None, activities=None, afk=False):
         """Update client status. Statuses: 'online', 'idle', 'dnd', 'invisible', 'offline'"""
-        if self.legacy:
-            return   # spacebar_fix - gateway returns error if this event is sent
-
         all_activities = []
         if custom_status:
             all_activities.append({

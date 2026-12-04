@@ -7,9 +7,9 @@ import sys
 import tomllib
 from datetime import datetime
 
-PYTHON_MAX_MINOR = 14
+PYTHON_MAX_MINOR = 15
 PYTHON_FREETHREADED = 14
-PYTHON_LAST_SAFE = 13
+PYTHON_LAST_SAFE = 14
 
 CUSTOM_CFLAGS = [
     "-DNDEBUG",
@@ -222,7 +222,7 @@ def setup_compiler(clang, clear=False, overwrite=False, cflags=[], ldflags=[], c
         unsafe_flags += ["-g0", "-O3", "-mtune=generic", "-fno-semantic-interposition", "-fno-strict-overflow"]
         safe = True
     skip_mtune = "-mtune=" in CFLAGS_OLD
-    custom_cflags = [item for item in CUSTOM_CFLAGS if item not in unsafe_flags and not (skip_mtune and item.starswith("-mtune"))] if safe else CUSTOM_CFLAGS
+    custom_cflags = [item for item in CUSTOM_CFLAGS if item not in unsafe_flags and not (skip_mtune and item.startswith("-mtune"))] if safe else CUSTOM_CFLAGS
     custom_ldflgs = [item for item in CUSTOM_LDFLAGS if "exclude-libs" not in item] if not exclude else CUSTOM_LDFLAGS
     cflags = ([] if overwrite else CFLAGS_OLD.split(" ")) + custom_cflags + cflags
     cxxflags = ([] if overwrite else CXXFLAGS_OLD.split(" ")) + CUSTOM_CXXFLAGS + cxxflags
@@ -298,18 +298,10 @@ def build_with_nuitka(onedir, clang, mingw, print_cmd=False):
         compiler = "--clang"
     elif mingw:
         compiler = "--mingw64"
-    python_flags = [
-        "--python-flag=no_asserts",
-        "--python-flag=no_docstrings",
-        "--python-flag=no_site",
-    ]
-    hidden_imports = ["--include-module=uuid"]
+    python_flags = ["no_asserts", "no_docstrings", "no_site", "no_warnings", "no_unraisable"]   # no_annotations
+    hidden_imports = ["uuid"]
     # excluding zstandard because its nuitka dependency bu also urllib3 optional dependency, and uses lots of space
-    exclude_imports = [
-        "--nofollow-import-to=zstandard",
-        "--nofollow-import-to=google._upb",
-    ]
-    package_data = []
+    exclude_imports = ["zstandard", "google._upb"]
 
     setup_compiler(clang, exclude=False)
 
@@ -329,11 +321,11 @@ def build_with_nuitka(onedir, clang, mingw, print_cmd=False):
         "uv", "run", "python", "-m", "nuitka",
         f"--mode={mode}",
         compiler,
-        *python_flags,
-        *hidden_imports,
-        *exclude_imports,
-        *package_data,
         *options,
+        "--python-flag=" + ",".join(python_flags),
+        "--include-module=" + ",".join(hidden_imports),
+        "--nofollow-import-to=" + ",".join(exclude_imports),
+        "--experimental=no-module-globals-deleted",
         "--no-prefer-source-code",
         "--onefile-tempdir-spec={TEMP}/endcord-rpc_{PID}",
         "--company-name=SparkLost",
