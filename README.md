@@ -1,5 +1,5 @@
-# Endcord-RPC
-Small RPC server made from parts of [endcord](https://github.com/sparklost/endcord). Provides Rich Presence and game detection only.
+# Donacord-RPC
+Small RPC server made from parts of [donacord](https://github.com/sparklost/donacord). Provides Rich Presence and game detection only.
 
 
 ## Features
@@ -14,19 +14,19 @@ Small RPC server made from parts of [endcord](https://github.com/sparklost/endco
 ### Linux
 - Pre-built binaries (built with nuitka using clang) are available in releases.  
     Binaries are built on Ubuntu-like distro.
-- From AUR: `yay -S endcord-rpc`
-- [Build](#building) endcord-rpc, then copy built executable to system:  
-    `sudo cp dist/endcord-rpc /usr/local/bin/`
+- From AUR: `yay -S donacord-rpc`
+- [Build](#building) donacord-rpc, then copy built executable to system:  
+    `sudo cp dist/donacord-rpc /usr/local/bin/`
 
 ### Windows
 - Pre-built binaries (built with nuitka using clang) are available in releases.  
-- [Build](#building) endcord-rpc, standalone executable can be found in `./dist/`  
+- [Build](#building) donacord-rpc, standalone executable can be found in `./dist/`  
 
 
 ## Disclaimer
 > [!WARNING]
 > Using third-party client is against Discord's Terms of Service and may cause your account to be banned!  
-> **Use endcord-rpc at your own risk!**
+> **Use donacord-rpc at your own risk!**
 
 
 ## Building
@@ -36,9 +36,9 @@ To build with Nuitka, add `--nuitka` flag. Optimized, smaller executable, long c
 If you want to build without `orjson` (uses rust), run `uv remove orjson` for the first time, before running anything else. This will make it fallback to standard json (more CPU usage by game detection). Optionally it can use `ujson`, run `uv add ujson` to install it.  
 
 ### Linux
-1. Clone this repository: `git clone https://github.com/sparklost/endcord-rpc.git`
+1. Clone this repository: `git clone https://github.com/sparklost/donacord-rpc.git`
 2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
-3. `cd endcord-rpc`
+3. `cd donacord-rpc`
 4. run build script: `uv run build.py`  
 
 ### Windows
@@ -59,8 +59,8 @@ Nuitka requirements:
 
 ## Configuration
 Settings, logs and data location:
-- On Linux: `~/.config/endcord-rpc/` or `$XDG_DATA_HOME/endcord-rpc/`  
-- On Windows: `%USERPROFILE%/AppData/Local/endcord-rpc/`  
+- On Linux: `~/.config/donacord-rpc/` or `$XDG_DATA_HOME/donacord-rpc/`  
+- On Windows: `%USERPROFILE%/AppData/Local/donacord-rpc/`  
 
 ### Config options (config.json)
 - `"token": ""`  
@@ -69,7 +69,7 @@ Settings, logs and data location:
     Enable game detection service.
 - `"games_blacklist": []`  
     A list of apps to not be sent as discord presence. List must be of format: `["APP_ID_1", "APP_ID_2"]`.  
-    `APP_ID_N` can be obtained in lig or in console when this app gets detected by endcord-rpc.
+    `APP_ID_N` can be obtained in lig or in console when this app gets detected by donacord-rpc.
 - `game_detection_download_delay = 7`  
     How often detectable games list will be checked for updates. Value is in days. Set to 0 to check on each run.
 - `"proxy": None`  
@@ -86,15 +86,15 @@ Settings, logs and data location:
 `"custom_user_agent": None`  
     Custom [user agent string](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent) for `client_properties`.  
     Default user agent is Firefox for `"anonymous"` and discord desktop client for `default` client properties.  
-    User agent should not be changed unless the [default ones](https://github.com/sparklost/endcord/blob/main/endcord/client_properties.py) are very outdated.  
+    User agent should not be changed unless the [default ones](https://github.com/sparklost/donacord/blob/main/donacord/client_properties.py) are very outdated.  
     Setting wrong user agent can make you more suspicious to discord spam filter! Make sure user agent string matches your OS.  
 
-To set "debug" log level, run `export LOG_LEVEL=DEBUG ` before starting endcord-rpc.
+To set "debug" log level, run `export LOG_LEVEL=DEBUG ` before starting donacord-rpc.
 
 
 ### Token
 Token is used to access Discord through your account without logging-in.  
-It is required to use endcord-rpc.  
+It is required to use donacord-rpc.  
 Obtaining your Discord token:
 1. Open Discord in browser.
 2. Open developer tools (`F12` or `Ctrl+Shift+I` on Chrome and Firefox).

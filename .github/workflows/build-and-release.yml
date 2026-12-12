@@ -89,7 +89,7 @@ jobs:
 
       - name: Make binaries executable
         if: matrix.platform == 'linux'
-        run: chmod +x ./dist/endcord-rpc || true
+        run: chmod +x ./dist/donacord-rpc || true
 
       - name: Archive files
         shell: bash
@@ -99,9 +99,9 @@ jobs:
           cd dist
           cp ../{README.md,LICENSE} .
           if [[ "${{ matrix.platform }}" == "linux" ]]; then
-            tar -czf "endcord-rpc-$version-${{ matrix.platform }}.tar.gz" endcord-rpc $extra
+            tar -czf "donacord-rpc-$version-${{ matrix.platform }}.tar.gz" donacord-rpc $extra
           else
-            7z a "endcord-rpc-$version-${{ matrix.platform }}.zip" endcord-rpc.exe $extra
+            7z a "donacord-rpc-$version-${{ matrix.platform }}.zip" donacord-rpc.exe $extra
           fi
           cd ..
 

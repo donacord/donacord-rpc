@@ -11,14 +11,14 @@ if sys.platform == "linux":
     if os.path.exists(cert_path):
         os.environ["SSL_CERT_FILE"] = cert_path
 
-from endcord_rpc import client_properties
-from endcord_rpc.discord import Discord
-from endcord_rpc.game_detection import GameDetection
-from endcord_rpc.gateway import Gateway
-from endcord_rpc.rpc import RPC
+from donacord_rpc import client_properties
+from donacord_rpc.discord import Discord
+from donacord_rpc.game_detection import GameDetection
+from donacord_rpc.gateway import Gateway
+from donacord_rpc.rpc import RPC
 
-APP_NAME = "endcord-rpc"
-ERROR_TEXT = "\nUnhandled exception occurred. Please report here: https://github.com/sparklost/endcord-rpc/issues"
+APP_NAME = "donacord-rpc"
+ERROR_TEXT = "\nUnhandled exception occurred. Please report here: https://github.com/sparklost/donacord-rpc/issues"
 DEFAULT_CONFIG = {
   "token": "",
   "rpc": True,
@@ -53,7 +53,7 @@ if not os.path.exists(config_path):
 logger = logging
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO").upper(),
-    filename=os.path.join(config_path, "endcord-rpc.log"),
+    filename=os.path.join(config_path, "donacord-rpc.log"),
     encoding="utf-8",
     filemode="w",
     format="{asctime} - {levelname}\n  [{module}]: {message}\n",

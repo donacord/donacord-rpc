@@ -24,7 +24,7 @@ import socks
 import websocket
 from google.protobuf.json_format import MessageToDict
 
-from endcord_rpc import user_settings_pb2
+from donacord_rpc import user_settings_pb2
 
 DISCORD_HOST = "discord.com"
 DISCORD_HOST_GATEWY = "wss://gateway.discord.gg"

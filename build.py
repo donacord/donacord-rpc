@@ -133,9 +133,9 @@ def check_python():
             fprint(f"Using Python {sys.version}")
         if not is_gil_enabled():
             if sys.version_info.minor == PYTHON_FREETHREADED:
-                fprint("WARNING: While endcord works with freethreaded python, final binary is much larger. Nutka doesnt yet support freethreaded python, so build is likely to fail.", color_code="\033[1;31m")
+                fprint("WARNING: While donacord works with freethreaded python, final binary is much larger. Nutka doesnt yet support freethreaded python, so build is likely to fail.", color_code="\033[1;31m")
             else:
-                fprint(f'WARNING: Endcord is known to only build with freethreaded python version 3.{PYTHON_FREETHREADED}. Buil is likely to fail on other versions. Run "python build.py" to let uv download and setup recommended temporary python interpreter, optionally with flag "--freethreaded".', color_code="\033[1;31m")
+                fprint(f'WARNING: Donacord is known to only build with freethreaded python version 3.{PYTHON_FREETHREADED}. Buil is likely to fail on other versions. Run "python build.py" to let uv download and setup recommended temporary python interpreter, optionally with flag "--freethreaded".', color_code="\033[1;31m")
         return False
 
     try:
@@ -327,9 +327,9 @@ def build_with_nuitka(onedir, clang, mingw, print_cmd=False):
         "--nofollow-import-to=" + ",".join(exclude_imports),
         "--experimental=no-module-globals-deleted",
         "--no-prefer-source-code",
-        "--onefile-tempdir-spec={TEMP}/endcord-rpc_{PID}",
+        "--onefile-tempdir-spec={TEMP}/donacord-rpc_{PID}",
         "--company-name=SparkLost",
-        "--product-name=endcord-rpc",
+        "--product-name=donacord-rpc",
         f"--file-version={APP_VERSION}", f"--product-version={APP_VERSION}",
         f"--copyright=Copyright (C) 2025-{datetime.now().year} SparkLost",
         "--remove-output",
@@ -392,12 +392,12 @@ def parser():
     parser.add_argument(
         "--safe",
         action="store_true",
-        help=f"Use python 3.{PYTHON_LAST_SAFE} which is known to build endcord without any issues",
+        help=f"Use python 3.{PYTHON_LAST_SAFE} which is known to build donacord without any issues",
     )
     parser.add_argument(
         "--nobuild",
         action="store_true",
-        help="only configure environment, but dont build endcord",
+        help="only configure environment, but dont build donacord",
     )
     parser.add_argument(
         "--print-cmd",
