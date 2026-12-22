@@ -57,7 +57,7 @@ def get_user_processes_diff_linux():
     Get newly added and removed user processes on linux, deduplicated and cached.
     Not using psutil because this is much more efficient.
     """
-    added = []
+    added = {}   # path: name
     removed = []
 
     for pid in os.listdir("/proc"):
@@ -108,10 +108,14 @@ def get_user_processes_diff_linux():
         # cleanup path
         path = path.lower().replace(":", "")
 
+        # process name: exe file for wine games, first argument otherwise
+        args = cmdline.split("\x00")
+        name = args[-1] if exe else args[0]
+        name = name.replace("\\", "/").rsplit("/", 1)[-1].lower().removesuffix(".exe")
+
         # add to cache and newly added processes
         proc_cache[pid] = [path, True]
-        if path not in added:
-            added.append(path)
+        added[path] = name
 
     # remove all not alive processes, and flip alive status
     for key in list(proc_cache.keys()):
@@ -128,7 +132,7 @@ def get_user_processes_diff_linux():
 
 def get_user_processes_diff_windows():
     """Get newly added and removed user processes on windows, deduplicated and cached"""
-    added = []
+    added = {}   # path: name
     removed = []
 
     # not doing process_iter([...]) because there is caching
@@ -171,8 +175,7 @@ def get_user_processes_diff_windows():
 
         # add to cache and newly added processes
         proc_cache[pid] = [path, True]
-        if path not in added:
-            added.append(path)
+        added[path] = path.rsplit("/", 1)[-1].removesuffix(".exe")
 
     # remove all not alive processes, and flip alive status
     for key in list(proc_cache.keys()):
@@ -192,8 +195,9 @@ def get_user_processes_diff_darwin():
     Get newly added and removed user processes on macos, deduplicated and cached.
     Probably wont work but here it is anyways.
     """
-    added = []
+    added = {}   # path: name
     removed = []
+
     user_uid = psutil.Process().uids().real
     for p in psutil.process_iter():
         pid = p.pid
@@ -228,8 +232,7 @@ def get_user_processes_diff_darwin():
 
         # add to cache and newly added processes
         proc_cache[pid] = [path, True]
-        if path not in added:
-            added.append(path)
+        added[path] = path.rsplit("/", 1)[-1].removesuffix(".exe")
 
     # remove all not alive processes, and flip alive status
     for key in list(proc_cache.keys()):
@@ -277,7 +280,7 @@ def delete_detectable_apps_files(directory, exception_file_path):
                 pass
 
 
-def find_app(proc_path, list_path, my_platform):
+def find_app(proc_path, proc_name, list_path, my_platform):
     """Search the detectable applications list and find the app"""
     proc_path = proc_path.lower()
 
@@ -291,6 +294,8 @@ def find_app(proc_path, list_path, my_platform):
                 app = json.loads(line)   # [id, name, [os, app_path]]
             except Exception:
                 continue
+            if not app[2] and proc_name == app[1].lower():
+                return app[0], app[1], None
             for platform_val, app_path in app[2]:
                 if not app_path:
                     continue
@@ -400,12 +405,12 @@ class GameDetection:
                 self.run = False
                 return
 
-            for proc_path in added:
+            for proc_path, proc_name in added.items():
                 proc = self.cache.get(proc_path)
                 if proc:
                     app_id, app_name, app_path = proc[0], proc[1], proc[2]
                 else:
-                    app_id, app_name, app_path = find_app(proc_path, path, platform)
+                    app_id, app_name, app_path = find_app(proc_path, proc_name, path, platform)
                     self.cache[proc_path] = [app_id, app_name, app_path, int(time.time())]
                     cache_changed = True
 

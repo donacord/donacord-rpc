@@ -299,8 +299,6 @@ class Discord():
                                 if not path_piece.startswith("/"):
                                     path_piece = "/" + path_piece
                                 executables.append((exe_os, path_piece))
-                        if not executables:
-                            continue
                         ready_app = (app["id"], app["name"], executables)
                         f.write(json.dumps(ready_app) + nl)
                 except Exception as e:
