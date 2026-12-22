@@ -418,7 +418,7 @@ class GameDetection:
                 # prevent duplicates
                 duplicate = False
                 for app in self.activities:
-                    if app["app_id"] == app_id:
+                    if app["application_id"] == app_id:
                         duplicate = True
                         break
                 if duplicate:

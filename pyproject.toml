@@ -1,6 +1,6 @@
 [project]
 name = "donacord-rpc"
-version = "1.2.0"
+version = "1.2.1"
 description = "Small RPC server made from donacord parts. Provides Rich Presence and game detection only."
 readme = "README.md"
 requires-python = ">=3.12"
