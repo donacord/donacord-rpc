@@ -1,5 +1,5 @@
 # Donacord-RPC
-Small RPC server made from parts of [donacord](https://github.com/sparklost/donacord). Provides Rich Presence and game detection only.
+Small RPC server made from parts of [donacord](https://github.com/donacord/donacord). Provides Rich Presence and game detection only.
 
 
 ## Features
@@ -36,7 +36,7 @@ To build with Nuitka, add `--nuitka` flag. Optimized, smaller executable, long c
 If you want to build without `orjson` (uses rust), run `uv remove orjson` for the first time, before running anything else. This will make it fallback to standard json (more CPU usage by game detection). Optionally it can use `ujson`, run `uv add ujson` to install it.  
 
 ### Linux
-1. Clone this repository: `git clone https://github.com/sparklost/donacord-rpc.git`
+1. Clone this repository: `git clone https://github.com/donacord/donacord-rpc.git`
 2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
 3. `cd donacord-rpc`
 4. run build script: `uv run build.py`  
@@ -86,7 +86,7 @@ Settings, logs and data location:
 `"custom_user_agent": None`  
     Custom [user agent string](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent) for `client_properties`.  
     Default user agent is Firefox for `"anonymous"` and discord desktop client for `default` client properties.  
-    User agent should not be changed unless the [default ones](https://github.com/sparklost/donacord/blob/main/donacord/client_properties.py) are very outdated.  
+    User agent should not be changed unless the [default ones](https://github.com/donacord/donacord/blob/main/donacord/client_properties.py) are very outdated.  
     Setting wrong user agent can make you more suspicious to discord spam filter! Make sure user agent string matches your OS.  
 
 To set "debug" log level, run `export LOG_LEVEL=DEBUG ` before starting donacord-rpc.
